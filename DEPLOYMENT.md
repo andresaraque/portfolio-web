@@ -19,9 +19,25 @@ Verify:
 - `http://localhost:3000/en/projects/emma`
 - Redirect: `http://localhost:3000/projects/pj1.html` → `/en/projects/loan`
 
+## Create the GitHub repository (one-time)
+
+From this machine, GitHub API tokens available to the agent cannot create repos under `andresaraque`. Create the empty repo once, then push with the personal SSH key:
+
+1. Open [https://github.com/new](https://github.com/new) while logged in as **andresaraque**.
+2. Repository name: `portfolio-web` (Public). Do **not** initialize with README.
+3. Then locally:
+
+```bash
+cd /Users/AARAQUE/Documents/systems/repos/portfolio-web
+git remote add origin git@github.com:andresaraque/portfolio-web.git
+GIT_SSH_COMMAND='ssh -i ~/.ssh/personalgit -o IdentitiesOnly=yes' git push -u origin main
+```
+
+(`~/.ssh/personalgit` authenticates as `andresaraque`; the default key may be the enterprise EMU account.)
+
 ## Create the Vercel project
 
-1. Push this repository to GitHub (`andresaraque/portfolio-web`).
+1. Confirm `andresaraque/portfolio-web` exists on GitHub and `main` is pushed.
 2. In [vercel.com](https://vercel.com): **Add New Project** → import `portfolio-web`.
 3. Framework preset: **Next.js** (auto-detected).
 4. Build command: `next build` (default).
