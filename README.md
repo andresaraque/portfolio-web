@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# portfolio-web
 
-## Getting Started
+Modern personal portfolio for **Andres Araque**, built with **Next.js App Router**, TypeScript, Tailwind CSS, `next-intl` (English / Spanish), and `next-themes` (light / dark / system).
 
-First, run the development server:
+This repository replaces the previous static HTML site (`Responsive-Portfolio-Website`). Production domain: [araqueandres.com](https://araqueandres.com).
+
+## Features
+
+- Editorial responsive design (mobile, tablet, desktop)
+- Shared layout components (header, footer, language switcher, theme toggle)
+- Typed content in `src/content/` and UI copy in `messages/en.json` + `messages/es.json`
+- Static generation for `/en`, `/es`, and project detail pages
+- Legacy redirects from `/projects/pj1.html` … `pj4.html` to `/en/projects/{slug}`
+- Security headers via `next.config.ts` / `vercel.json`
+
+## Stack
+
+- Next.js 16 (App Router) + React 19
+- Tailwind CSS v4
+- next-intl
+- next-themes
+- Vitest + Playwright
+
+## Local development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) (redirects to `/en` or `/es`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Development server |
+| `npm run build` | Production build (SSG) |
+| `npm run start` | Serve production build |
+| `npm run lint` | ESLint |
+| `npm test` | Unit tests (i18n parity + content) |
+| `npm run test:e2e` | Playwright smoke tests (requires build + browsers) |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+messages/                 # en/es UI copy (build-time)
+src/app/[locale]/         # Localized routes
+src/content/              # Typed site/projects/skills/education data
+src/components/           # Shared UI + home + project components
+src/i18n/                 # next-intl routing/request/navigation
+public/                   # Images, favicons, manifest
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Caching model
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Translations are imported at build time (no `/translations/*.json` runtime fetch).  
+Hashed JS/CSS/images use long-lived immutable CDN cache. A new Vercel deploy refreshes HTML.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for Vercel setup and domain cutover.

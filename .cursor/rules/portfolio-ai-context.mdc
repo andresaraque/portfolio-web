@@ -1,0 +1,23 @@
+---
+description: Portfolio React project context — read AI_CONTEXT.md for stack and conventions
+alwaysApply: true
+---
+
+# portfolio-web — context
+
+Before changing **routes**, **layout**, **i18n** (`src/i18n`, `messages/*`), **content** (`src/content`), or **Vercel/next.config**, read **`AI_CONTEXT.md`** at the repository root.
+
+## Stack constraints
+
+- Next.js App Router + TypeScript + Tailwind CSS v4
+- `next-intl` for `en` / `es` (build-time messages, not runtime JSON fetch)
+- `next-themes` for light / dark / system
+- Shared components under `src/components/`
+- Keep code identifiers and comments in English
+
+## Docs
+
+- Deploy / domain cutover: `DEPLOYMENT.md`
+- Design: `docs/superpowers/specs/2026-12-01-react-portfolio-design.md`
+
+When you need library docs (Next.js, next-intl, Tailwind, Vercel), use Context7 MCP.

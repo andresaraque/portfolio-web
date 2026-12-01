@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "title": "Andres Araque - Portafolio Web",
+    "description": "Desarrollador JavaScript especializado en aplicaciones web, computación en la nube y arquitectura de software. Mira mis proyectos y experiencia.",
+    "projectTitle": "{title} | Andres Araque"
+  },
+  "nav": {
+    "home": "Inicio",
+    "about": "Acerca de",
+    "skills": "Habilidades",
+    "education": "Educación",
+    "portfolio": "Portafolio",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú"
+  },
+  "theme": {
+    "label": "Tema",
+    "light": "Claro",
+    "dark": "Oscuro",
+    "system": "Sistema"
+  },
+  "hero": {
+    "greeting": "Hola, soy Andres Araque",
+    "title": "Desarrollador JavaScript",
+    "description": "Construyendo el futuro, una línea de código a la vez.",
+    "message1": "Innovando con propósito, desarrollando con pasión.",
+    "message2": "Convirtiendo visiones en realidad a través de código limpio.",
+    "cta": {
+      "whatsapp": "Escríbeme",
+      "email": "Enviar Email"
+    },
+    "imageAlt": "Retrato de Andres Araque"
+  },
+  "about": {
+    "subtitle": "Conóceme",
+    "title": "Creador, Curioso e Innovador",
+    "description": "Soy un Desarrollador apasionado impulsado por la curiosidad y el amor por la innovación. Me especializo en diseñar y desarrollar aplicaciones web dinámicas e interactivas, con experiencia que cubre infraestructura, backend y desarrollo frontend.",
+    "workflow": {
+      "title": "Mi Flujo de Trabajo",
+      "featureBug": "Feature / Bug",
+      "developEnvironment": "Desarrollo",
+      "testingEnvironment": "Pruebas",
+      "production": "Producción (Go Live)",
+      "ciCd": "CI/CD"
+    }
+  },
+  "skills": {
+    "subtitle": "Habilidades",
+    "title": "Herramientas con las que trabajo",
+    "languages": "Lenguajes",
+    "frontend": "Frontend",
+    "backend": "Backend",
+    "database": "Base de Datos",
+    "ai": "IA y ML aplicados",
+    "infrastructure": "Infraestructura",
+    "versionControl": "Control de Versiones"
+  },
+  "education": {
+    "subtitle": "Educación",
+    "title": "Estudios Complementarios",
+    "aws": {
+      "title": "Certificación de AWS Cloud Practitioner",
+      "institution": "Amazon Web Services (AWS)",
+      "duration": "Diciembre 2025",
+      "description": "Certificación de nivel fundamental que valida el conocimiento de conceptos, servicios y mejores prácticas de AWS Cloud. Demuestra comprensión de la propuesta de valor de AWS Cloud y principios arquitectónicos básicos.",
+      "skills": ["AWS Cloud", "Computación en la Nube", "Servicios AWS"]
+    },
+    "diploma": {
+      "title": "Diplomado en Arquitectura de Software y Cloud Computing",
+      "institution": "Pontificia Universidad Javeriana Cali",
+      "duration": "Mayo 2025 - Julio 2025",
+      "description": "Programa especializado de 120 horas en modalidad virtual, enfocado en el diseño de arquitecturas de software escalables y el uso de tecnologías de computación en la nube.",
+      "skills": [
+        "Arquitectura de Software",
+        "Computación en la nube",
+        "AWS",
+        "Estilos Arquitectónicos"
+      ]
+    },
+    "icagile": {
+      "title": "ICAgile Certified Professional (ICP)",
+      "institution": "International Consortium for Agile (ICAgile)",
+      "duration": "Abril 2022",
+      "description": "Certificación internacional que valida las competencias en metodologías ágiles. Demuestra la capacidad para actuar como profesional ágil con conocimientos fundamentales en principios y prácticas ágiles.",
+      "skills": ["Metodologías Ágiles", "Scrum", "Colaboración en Equipo"]
+    }
+  },
+  "portfolio": {
+    "subtitle": "Portafolio",
+    "title": "Proyectos Recientes",
+    "filters": {
+      "all": "Todos",
+      "frontend": "Frontend",
+      "backend": "Backend"
+    },
+    "readMore": "Leer más",
+    "projects": {
+      "loan": {
+        "title": "Aplicación Web de Préstamos Personales Libre Inversión",
+        "description": "Contribuí al desarrollo de esta innovadora aplicación web, que permite a los usuarios solicitar un préstamo personal de libre Inversión."
+      },
+      "otp": {
+        "title": "Servicio de Generación y Validación OTP",
+        "description": "Desarrollé un servicio robusto de generación y validación de contraseñas de un solo uso (OTP) para autenticación segura de clientes en Banco de Occidente."
+      },
+      "rates": {
+        "title": "Mecanismo de Carga y Adquisición de Tasas",
+        "description": "Desarrollé un sistema para el Banco de Occidente que permite a departamentos específicos cargar archivos Excel con tasas de interés, perfiles de clientes y tipos de productos."
+      },
+      "emma": {
+        "title": "Emma — Tutora de Inglés con IA",
+        "description": "Creé a Emma, una tutora de inglés con inteligencia artificial en Telegram que enseña a través de texto y voz usando AWS Bedrock, Step Functions y más."
+      }
+    }
+  },
+  "footer": {
+    "copyright": "© Derechos reservados 2026. Desarrollado con ❤️ por Andres Araque"
+  },
+  "language": {
+    "selector": "Idioma",
+    "english": "English",
+    "spanish": "Español"
+  },
+  "project": {
+    "common": {
+      "visit": "Visitar Sitio Web",
+      "technologies": "Tecnologías",
+      "awsServices": "Servicios de AWS",
+      "backToPortfolio": "Volver al portafolio"
+    },
+    "loan": {
+      "companyTitle": "Banco de Occidente",
+      "title": "Aplicación Web de Préstamos Personales Libre Inversión",
+      "description": "Contribuí al desarrollo de esta innovadora aplicación web, que permite a los usuarios solicitar un préstamo personal de libre inversión.",
+      "features": [
+        "Creación de una interfaz responsiva y amigable para el usuario, alineada al diseño del banco.",
+        "Desarrollo de APIs seguras y eficientes, implementación de lógica de negocio e integración con servicios de terceros."
+      ]
+    },
+    "otp": {
+      "companyTitle": "Banco de Occidente",
+      "title": "Servicio de Generación y Validación OTP",
+      "description": "Desarrollé un servicio robusto de generación y validación de contraseñas de un solo uso (OTP) para autenticación segura de clientes en Banco de Occidente.",
+      "integration": "Este servicio fue diseñado para integrarse en varias aplicaciones del Banco de Occidente mediante microfrontends.",
+      "tooltip": "Debes pasar la primera pantalla para ver la autenticación OTP.",
+      "architecture": "Diagrama de Arquitectura"
+    },
+    "rates": {
+      "companyTitle": "Banco de Occidente",
+      "title": "Mecanismo de Carga y Adquisición de Tasas",
+      "description1": "Desarrollé un sistema para el Banco de Occidente que permite a departamentos específicos cargar archivos Excel con tasas de interés, perfiles de clientes y tipos de productos (por ejemplo, vivienda, consumo, vehículo). El sistema valida el archivo con Python, lo convierte a CSV y almacena las tasas en una base de datos AWS DynamoDB en operaciones por lotes, optimizando el proceso para cargas masivas.",
+      "description2": "Adicionalmente, el sistema provee una API para que otros productos o servicios consuman los datos almacenados de forma dinámica, recuperando los conjuntos de tasas según el tipo de producto.",
+      "description3": "Si el proceso finaliza correctamente, el sistema envía una notificación a través de temas de AWS SNS a los interesados. En caso de errores durante la validación o el procesamiento, se envían notificaciones de error por el mismo mecanismo."
+    },
+    "emma": {
+      "companyTitle": "LingoMate",
+      "title": "Emma — Tutora de Inglés con IA",
+      "description": "Diseñé y construí a Emma, una tutora de inglés con inteligencia artificial que vive dentro de Telegram. Los usuarios practican inglés mediante texto o mensajes de voz y reciben retroalimentación inmediata y personalizada impulsada por grandes modelos de lenguaje.",
+      "features": [
+        "Interacción por texto y voz: los usuarios pueden chatear por escrito o enviar audios; la voz se transcribe con AWS Transcribe (compatible con Whisper), se procesa y se responde con voz natural a través de Amazon Polly (modelos TTS).",
+        "Arquitectura serverless orientada a eventos, orquestada con AWS Step Functions y Lambda, garantizando que cada turno de conversación se procese de forma confiable y eficiente en costos a cualquier escala.",
+        "Memoria de conversación persistida en Amazon DynamoDB, lo que permite a Emma mantener contexto entre sesiones y ofrecer una experiencia de tutoría coherente.",
+        "Inferencia de modelos a través de Amazon Bedrock (Amazon Nova), habilitando comprensión y generación avanzada del lenguaje sin gestionar infraestructura de modelos.",
+        "Secretos y claves de API gestionados con AWS Secrets Manager; el enrutamiento de eventos se maneja con Amazon EventBridge para flujos desacoplados y extensibles.",
+        "Infraestructura definida completamente como código con AWS CDK (TypeScript), habilitando despliegues reproducibles y versionados desde el primer día."
+      ],
+      "tryBot": "Probar a Emma en Telegram",
+      "visitSite": "Visitar Sitio Oficial",
+      "architectureTitle": "Visión General de la Arquitectura"
+    }
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o fue movida.",
+    "cta": "Volver al inicio"
+  }
+}
