@@ -31,7 +31,15 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     id: "ai",
-    items: ["AWS Bedrock", "RAG", "AI Agents", "MCP", "Whisper", "TTS"],
+    items: [
+      "AWS Bedrock",
+      "RAG",
+      "AI Agents",
+      "MCP",
+      "Whisper",
+      "TTS",
+      "AI SDLC",
+    ],
   },
   {
     id: "infrastructure",

@@ -31,6 +31,18 @@ test("mobile nav opens and closes", async ({ page }) => {
 
   await page.getByRole("button", { name: "Open menu" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
+
+  await page.locator('[role="dialog"]').evaluate((dialog) => {
+    const overlay = dialog.parentElement;
+    if (!(overlay instanceof HTMLElement)) {
+      throw new Error("Expected mobile menu overlay");
+    }
+    overlay.click();
+  });
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
   await page.getByRole("button", { name: "Close menu" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });

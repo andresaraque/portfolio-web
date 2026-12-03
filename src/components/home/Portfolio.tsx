@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { flushSync } from "react-dom";
 import { useTranslations } from "next-intl";
 import { projects, type ProjectCategory } from "@/content/projects";
 import { Container } from "@/components/ui/Container";
@@ -10,6 +11,27 @@ import { ProjectCard } from "@/components/projects/ProjectCard";
 type FilterValue = "all" | ProjectCategory;
 
 const filters: FilterValue[] = ["all", "frontend", "backend"];
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+type ViewTransitionCapableDocument = Document & {
+  startViewTransition: (updateCallback: () => void) => unknown;
+};
+
+function getViewTransitionDocument(): ViewTransitionCapableDocument | null {
+  if (typeof document === "undefined") {
+    return null;
+  }
+
+  const candidate = document as ViewTransitionCapableDocument;
+  if (typeof candidate.startViewTransition !== "function") {
+    return null;
+  }
+
+  return candidate;
+}
 
 export function Portfolio() {
   const t = useTranslations("portfolio");
@@ -21,6 +43,24 @@ export function Portfolio() {
     }
     return projects.filter((project) => project.categories.includes(active));
   }, [active]);
+
+  function selectFilter(filter: FilterValue) {
+    if (filter === active) {
+      return;
+    }
+
+    const viewTransitionDocument = getViewTransitionDocument();
+    if (!viewTransitionDocument || prefersReducedMotion()) {
+      setActive(filter);
+      return;
+    }
+
+    viewTransitionDocument.startViewTransition(() => {
+      flushSync(() => {
+        setActive(filter);
+      });
+    });
+  }
 
   return (
     <section
@@ -42,7 +82,7 @@ export function Portfolio() {
                   key={filter}
                   type="button"
                   aria-pressed={selected}
-                  onClick={() => setActive(filter)}
+                  onClick={() => selectFilter(filter)}
                   className={`min-h-10 rounded-full px-4 text-sm font-medium transition ${
                     selected
                       ? "bg-accent text-bg"

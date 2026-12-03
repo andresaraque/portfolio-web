@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Geist, Geist_Mono, Jaro } from "next/font/google";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -22,6 +22,13 @@ const geistMono = Geist_Mono({
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
+});
+
+const jaro = Jaro({
+  variable: "--font-jaro",
+  subsets: ["latin"],
+  display: "swap",
+  axes: ["opsz"],
 });
 
 type LocaleLayoutProps = {
@@ -82,7 +89,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${jaro.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-bg text-fg">
         <NextIntlClientProvider messages={messages}>

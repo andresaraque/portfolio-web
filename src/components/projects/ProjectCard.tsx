@@ -12,7 +12,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const t = useTranslations("portfolio");
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg-elevated transition hover:-translate-y-1 hover:border-accent">
+    <article
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg-elevated transition hover:-translate-y-1 hover:border-accent"
+      style={{ viewTransitionName: `project-${project.slug}` }}
+    >
       <Link
         href={`/projects/${project.slug}`}
         className="relative block aspect-[16/10] overflow-hidden border-b border-border"

@@ -10,6 +10,10 @@
   --border: rgba(26, 31, 36, 0.12);
   --accent: #0f766e;
   --accent-soft: rgba(15, 118, 110, 0.12);
+  --workflow-card: #1a1f24;
+  --workflow-on-card: #f6f4ef;
+  --workflow-number: #f6f4ef;
+  --workflow-icon-hover: #2dd4bf;
   --header-height: 4rem;
   --section-space: clamp(4rem, 8vw, 7rem);
 }
@@ -22,6 +26,10 @@
   --border: rgba(243, 241, 235, 0.12);
   --accent: #2dd4bf;
   --accent-soft: rgba(45, 212, 191, 0.14);
+  --workflow-card: #171d22;
+  --workflow-on-card: #f3f1eb;
+  --workflow-number: #0f1418;
+  --workflow-icon-hover: #2dd4bf;
 }
 
 @theme inline {
@@ -34,6 +42,7 @@
   --color-accent-soft: var(--accent-soft);
   --font-sans: var(--font-geist-sans);
   --font-display: var(--font-fraunces);
+  --font-logo: var(--font-jaro);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -80,4 +89,215 @@ body {
 
 .animate-fade-up {
   animation: fade-up 0.7s ease both;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: 500ms;
+}
+
+::view-transition-old(*):only-child {
+  animation: portfolio-card-out 500ms ease both;
+}
+
+::view-transition-new(*):only-child {
+  animation: portfolio-card-in 500ms ease both;
+}
+
+@keyframes portfolio-card-out {
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+
+@keyframes portfolio-card-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+.workflow-grid {
+  position: relative;
+  display: grid;
+  width: fit-content;
+  grid-template-columns: 190px 190px;
+  grid-template-rows: 190px 190px;
+  column-gap: 2rem;
+  row-gap: 100px;
+  justify-content: center;
+  margin-inline: auto;
+  padding-block: 0.75rem;
+}
+
+.workflow-grid::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 210px;
+  height: 210px;
+  border: 15px solid var(--border);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.workflow-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+  transform: translate(-50%, -50%);
+}
+
+.workflow-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--workflow-on-card);
+  cursor: pointer;
+  transition: transform 0.5s;
+}
+
+.workflow-card:hover {
+  transform: translateY(-10px);
+}
+
+.workflow-card-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.workflow-card-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--workflow-on-card);
+  transition: color 0.3s;
+}
+
+.workflow-card:hover .workflow-card-icon {
+  color: var(--workflow-icon-hover);
+}
+
+.workflow-card p {
+  margin-top: 0.35rem;
+  padding: 0 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.3px;
+  text-align: center;
+}
+
+.workflow-number {
+  position: absolute;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--workflow-number);
+}
+
+.workflow-card:nth-child(1) {
+  margin-top: 50px;
+  border-radius: 40px 5px 40px 40px;
+  background-image: linear-gradient(
+    45deg,
+    var(--workflow-card) 88%,
+    var(--accent) 88%
+  );
+}
+
+.workflow-card:nth-child(2) {
+  border-radius: 40px 40px 5px 40px;
+  background-image: linear-gradient(
+    135deg,
+    var(--workflow-card) 88%,
+    var(--accent) 88%
+  );
+}
+
+.workflow-card:nth-child(3) {
+  border-radius: 5px 40px 40px 40px;
+  background-image: linear-gradient(
+    -45deg,
+    var(--workflow-card) 88%,
+    var(--accent) 88%
+  );
+}
+
+.workflow-card:nth-child(4) {
+  margin-top: -50px;
+  border-radius: 40px 40px 40px 5px;
+  background-image: linear-gradient(
+    -135deg,
+    var(--workflow-card) 88%,
+    var(--accent) 88%
+  );
+}
+
+.workflow-card:nth-child(1) .workflow-number {
+  top: 0.2rem;
+  right: 0.45rem;
+}
+
+.workflow-card:nth-child(2) .workflow-number {
+  right: 0.45rem;
+  bottom: 0.2rem;
+}
+
+.workflow-card:nth-child(3) .workflow-number {
+  top: 0.2rem;
+  left: 0.45rem;
+}
+
+.workflow-card:nth-child(4) .workflow-number {
+  bottom: 0.2rem;
+  left: 0.45rem;
+}
+
+@media (max-width: 768px) {
+  .workflow-grid {
+    grid-template-columns: 150px 150px;
+    grid-template-rows: 150px 150px;
+    row-gap: 72px;
+  }
+
+  .workflow-grid::before {
+    width: 150px;
+    height: 150px;
+    border-width: 12px;
+  }
+
+  .workflow-card-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .workflow-card p {
+    padding: 0 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .workflow-card:nth-child(1) {
+    margin-top: 36px;
+  }
+
+  .workflow-card:nth-child(4) {
+    margin-top: -36px;
+  }
 }

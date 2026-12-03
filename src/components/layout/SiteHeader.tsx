@@ -3,9 +3,10 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
-import { navItems, siteConfig } from "@/content/site";
+import { navItems } from "@/content/site";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { Logo } from "@/components/ui/Logo";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { Container } from "@/components/ui/Container";
 
@@ -38,11 +39,8 @@ export function SiteHeader() {
       }`}
     >
       <Container className="flex h-[var(--header-height)] items-center justify-between gap-4 pt-[env(safe-area-inset-top)]">
-        <Link
-          href="/"
-          className="font-display text-xl font-semibold tracking-tight text-fg"
-        >
-          {siteConfig.logo}
+        <Link href="/" className="inline-flex items-center">
+          <Logo />
         </Link>
 
         <nav className="hidden md:block" aria-label="Primary">

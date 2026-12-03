@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/content/site";
 import { Container } from "@/components/ui/Container";
+import { Logo } from "@/components/ui/Logo";
 
 function GitHubIcon() {
   return (
@@ -43,11 +44,8 @@ export function SiteFooter() {
     <footer className="border-t border-border py-10">
       <Container className="flex flex-col items-center justify-between gap-6 sm:flex-row">
         <div className="text-center sm:text-left">
-          <Link
-            href="/"
-            className="font-display text-lg font-semibold text-fg"
-          >
-            {siteConfig.logo}
+          <Link href="/" className="inline-flex items-center">
+            <Logo className="text-[1.75rem]" />
           </Link>
           <p className="mt-2 text-sm text-muted">{t("copyright")}</p>
         </div>

@@ -40,7 +40,7 @@ export function Hero() {
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-accent">
             {t("greeting")}
           </p>
-          <h1 className="font-display text-4xl font-semibold tracking-tight text-fg sm:text-5xl lg:text-6xl">
+          <h1 className="bg-gradient-to-r from-fg to-accent bg-clip-text font-display text-4xl font-semibold tracking-tight text-transparent sm:text-5xl lg:text-6xl">
             {t("title")}
           </h1>
           <p

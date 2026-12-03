@@ -7,6 +7,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { navItems } from "@/content/site";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { Logo } from "@/components/ui/Logo";
 
 function buildHref(hash?: string) {
   return hash ? { pathname: "/" as const, hash } : ("/" as const);
@@ -62,7 +63,14 @@ export function MobileNav() {
       </button>
 
       {open ? (
-        <div className="fixed inset-0 z-50 bg-bg/80 backdrop-blur-sm">
+        <div
+          className="fixed inset-0 z-50 bg-bg/80 backdrop-blur-sm"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) {
+              setOpen(false);
+            }
+          }}
+        >
           <div
             id={panelId}
             className="absolute inset-x-0 top-0 border-b border-border bg-bg-elevated px-4 pb-6 pt-[max(1rem,env(safe-area-inset-top))] shadow-xl"
@@ -70,7 +78,7 @@ export function MobileNav() {
             aria-modal="true"
           >
             <div className="mb-6 flex items-center justify-between">
-              <span className="font-display text-xl font-semibold">A_A</span>
+              <Logo />
               <button
                 ref={closeButtonRef}
                 type="button"
