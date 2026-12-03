@@ -33,8 +33,8 @@
   },
   "about": {
     "subtitle": "Conóceme",
-    "title": "Creador, Curioso e Innovador",
-    "description": "Soy un Desarrollador apasionado impulsado por la curiosidad y el amor por la innovación. Me especializo en diseñar y desarrollar aplicaciones web dinámicas e interactivas, con experiencia que cubre infraestructura, backend y desarrollo frontend.",
+    "title": "Curioso hasta el final",
+    "description": "Me mueve ver una idea llegar a quien la va a usar. Por eso recorro el ciclo completo, del plan al mantenimiento. La IA es la manera en que avanzo cada paso.",
     "workflow": {
       "title": "Mi Flujo de Trabajo",
       "featureBug": "Feature / Bug",
@@ -63,7 +63,11 @@
       "institution": "Amazon Web Services (AWS)",
       "duration": "Diciembre 2025",
       "description": "Certificación de nivel fundamental que valida el conocimiento de conceptos, servicios y mejores prácticas de AWS Cloud. Demuestra comprensión de la propuesta de valor de AWS Cloud y principios arquitectónicos básicos.",
-      "skills": ["AWS Cloud", "Computación en la Nube", "Servicios AWS"]
+      "skills": [
+        "AWS Cloud",
+        "Computación en la Nube",
+        "Servicios AWS"
+      ]
     },
     "diploma": {
       "title": "Diplomado en Arquitectura de Software y Cloud Computing",
@@ -82,7 +86,11 @@
       "institution": "International Consortium for Agile (ICAgile)",
       "duration": "Abril 2022",
       "description": "Certificación internacional que valida las competencias en metodologías ágiles. Demuestra la capacidad para actuar como profesional ágil con conocimientos fundamentales en principios y prácticas ágiles.",
-      "skills": ["Metodologías Ágiles", "Scrum", "Colaboración en Equipo"]
+      "skills": [
+        "Metodologías Ágiles",
+        "Scrum",
+        "Colaboración en Equipo"
+      ]
     }
   },
   "portfolio": {

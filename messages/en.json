@@ -33,8 +33,8 @@
   },
   "about": {
     "subtitle": "Get to Know Me",
-    "title": "Creative, Curious, Fearless Innovator",
-    "description": "I am a passionate creator driven by curiosity and a love for innovation. I specialize in designing and developing dynamic, interactive web applications, with expertise covering infrastructure, backend, and frontend development.",
+    "title": "Curious to the End",
+    "description": "I'm drawn to seeing an idea reach the person who will use it. That's why I go through the whole cycle, from plan to maintenance. AI is how I move through each step.",
     "workflow": {
       "title": "My Development Workflow",
       "featureBug": "Feature / Bug",
@@ -63,7 +63,11 @@
       "institution": "Amazon Web Services (AWS)",
       "duration": "December 2025",
       "description": "Foundational-level certification that validates knowledge of AWS Cloud concepts, services, and best practices. It demonstrates understanding of AWS Cloud value proposition and basic architectural principles.",
-      "skills": ["AWS Cloud", "Cloud Computing", "AWS Services"]
+      "skills": [
+        "AWS Cloud",
+        "Cloud Computing",
+        "AWS Services"
+      ]
     },
     "diploma": {
       "title": "Software Architecture and Cloud Computing",
@@ -82,7 +86,11 @@
       "institution": "International Consortium for Agile (ICAgile)",
       "duration": "April 2022",
       "description": "International certification that validates competencies in agile methodologies. It demonstrates the ability to act as an agile professional with fundamental knowledge of agile principles and practices.",
-      "skills": ["Agile Methodologies", "Scrum", "Team Collaboration"]
+      "skills": [
+        "Agile Methodologies",
+        "Scrum",
+        "Team Collaboration"
+      ]
     }
   },
   "portfolio": {
