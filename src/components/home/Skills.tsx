@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { skillGroups } from "@/content/skills";
+import { SkillIcon } from "@/components/home/SkillIcon";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
@@ -24,8 +25,9 @@ export function Skills() {
                 {group.items.map((item) => (
                   <li
                     key={item}
-                    className="rounded-full border border-border bg-bg px-3 py-1.5 text-sm text-muted"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-bg px-3 py-1.5 text-sm text-muted"
                   >
+                    <SkillIcon name={item} />
                     {item}
                   </li>
                 ))}
