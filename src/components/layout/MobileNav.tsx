@@ -3,15 +3,11 @@
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
-import { Link, usePathname } from "@/i18n/navigation";
-import { navItems } from "@/content/site";
+import { usePathname } from "@/i18n/navigation";
+import { PrimaryNavLinks } from "@/components/layout/PrimaryNavLinks";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { Logo } from "@/components/ui/Logo";
-
-function buildHref(hash?: string) {
-  return hash ? { pathname: "/" as const, hash } : ("/" as const);
-}
 
 export function MobileNav() {
   const t = useTranslations("nav");
@@ -93,19 +89,10 @@ export function MobileNav() {
             </div>
 
             <nav aria-label="Mobile">
-              <ul className="space-y-2">
-                {navItems.map((item) => (
-                  <li key={item.labelKey}>
-                    <Link
-                      href={buildHref(item.hash)}
-                      className="flex min-h-11 items-center rounded-xl px-3 text-lg font-medium text-fg hover:bg-accent-soft"
-                      onClick={() => setOpen(false)}
-                    >
-                      {t(item.labelKey)}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <PrimaryNavLinks
+                variant="mobile"
+                onNavigate={() => setOpen(false)}
+              />
             </nav>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">

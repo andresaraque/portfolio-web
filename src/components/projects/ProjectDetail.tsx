@@ -20,7 +20,7 @@ export function ProjectDetail({ project }: ProjectDetailProps) {
     <article className="pb-[var(--section-space)] pt-10">
       <Container>
         <Button
-          href={{ pathname: "/", hash: "portfolio" }}
+          href="/portfolio"
           variant="ghost"
           size="sm"
           className="mb-8"

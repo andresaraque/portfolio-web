@@ -65,7 +65,7 @@ export function Portfolio() {
   return (
     <section
       id="portfolio"
-      className="scroll-mt-24 border-t border-border py-[var(--section-space)]"
+      className="scroll-mt-[var(--header-height)] border-t border-border py-[var(--section-space)]"
     >
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">

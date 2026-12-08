@@ -9,7 +9,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-24 border-t border-border py-[var(--section-space)]"
+      className="scroll-mt-[var(--header-height)] border-t border-border py-[var(--section-space)]"
     >
       <Container>
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">

@@ -1,15 +1,15 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
+import { pathWithoutLocale } from "@/lib/localePath";
 
 const locales: AppLocale[] = ["en", "es"];
 
 export function LanguageSwitcher() {
   const t = useTranslations("language");
   const locale = useLocale();
-  const pathname = usePathname();
   const router = useRouter();
 
   return (
@@ -27,7 +27,10 @@ export function LanguageSwitcher() {
             key={value}
             type="button"
             aria-pressed={selected}
-            onClick={() => router.replace(pathname, { locale: value })}
+            onClick={() => {
+              const pathname = pathWithoutLocale(window.location.pathname);
+              router.replace(pathname, { locale: value });
+            }}
             className={`min-h-9 min-w-11 rounded-full px-3 text-xs font-semibold uppercase tracking-wide transition ${
               selected
                 ? "bg-accent text-bg"

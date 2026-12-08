@@ -5,6 +5,7 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { ActiveSectionProvider } from "@/hooks/useActiveSection";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import "../globals.css";
@@ -94,11 +95,13 @@ export default async function LocaleLayout({
       <body className="min-h-full bg-bg text-fg">
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
-            <div className="flex min-h-full flex-col">
-              <SiteHeader />
-              <main className="flex-1">{children}</main>
-              <SiteFooter />
-            </div>
+            <ActiveSectionProvider>
+              <div className="flex min-h-full flex-col">
+                <SiteHeader />
+                <main className="flex-1">{children}</main>
+                <SiteFooter />
+              </div>
+            </ActiveSectionProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

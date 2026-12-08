@@ -11,7 +11,7 @@ export function Education() {
   return (
     <section
       id="education"
-      className="scroll-mt-24 border-t border-border py-[var(--section-space)]"
+      className="scroll-mt-[var(--header-height)] border-t border-border py-[var(--section-space)]"
     >
       <Container>
         <SectionHeading subtitle={t("subtitle")} title={t("title")} />

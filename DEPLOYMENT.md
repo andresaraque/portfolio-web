@@ -16,6 +16,9 @@ Verify:
 
 - `http://localhost:3000/en`
 - `http://localhost:3000/es`
+- `http://localhost:3000/en/about` (and `/en/skills`, `/en/education`, `/en/portfolio`)
+- Hard reload of `http://localhost:3000/en/about` still shows the About section
+- `http://localhost:3000/es/portfolio`
 - `http://localhost:3000/en/projects/emma`
 - Redirect: `http://localhost:3000/projects/pj1.html` → `/en/projects/loan`
 
@@ -62,7 +65,7 @@ There is no `en-vN.json` versioning. Change copy → commit → redeploy.
 2. In the **new** Vercel project → Domains → add `araqueandres.com` and `www` if used.
 3. Update DNS (or transfer the domain assignment from the old project).
 4. Remove or disable the old static project so it no longer owns the domain.
-5. Smoke-test production: `/en`, `/es`, a project page, and a legacy `/projects/pj1.html` redirect.
+5. Smoke-test production: `/en`, `/es`, `/en/about`, hard reload of a section path, `/es/portfolio`, a project page, and a legacy `/projects/pj1.html` redirect.
 
 ## Environment
 
