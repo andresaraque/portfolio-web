@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Andres Araque - Portafolio Web",
-    "description": "Desarrollador JavaScript especializado en aplicaciones web, computación en la nube y arquitectura de software. Mira mis proyectos y experiencia.",
+    "description": "Desarrollador Full Stack especializado en aplicaciones web, computación en la nube y arquitectura de software. Mira mis proyectos y experiencia.",
     "projectTitle": "{title} | Andres Araque"
   },
   "nav": {
@@ -21,7 +21,7 @@
   },
   "hero": {
     "greeting": "Hola, soy Andres Araque",
-    "title": "Desarrollador JavaScript",
+    "title": "Desarrollador Full Stack",
     "description": "Construyendo el futuro, una línea de código a la vez.",
     "message1": "Innovando con propósito, desarrollando con pasión.",
     "message2": "Convirtiendo visiones en realidad a través de código limpio.",
@@ -37,11 +37,13 @@
     "description": "Me mueve ver una idea llegar a quien la va a usar. Por eso recorro el ciclo completo, del plan al mantenimiento. La IA es la manera en que avanzo cada paso.",
     "workflow": {
       "title": "Mi Flujo de Trabajo",
-      "featureBug": "Feature / Bug",
-      "developEnvironment": "Desarrollo",
-      "testingEnvironment": "Pruebas",
-      "production": "Producción (Go Live)",
-      "ciCd": "CI/CD"
+      "plan": "Plan",
+      "design": "Diseño",
+      "build": "Construcción",
+      "test": "Pruebas",
+      "deploy": "Despliegue",
+      "maintain": "Mantenimiento",
+      "center": "Asistido por IA"
     }
   },
   "skills": {

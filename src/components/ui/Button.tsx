@@ -68,14 +68,13 @@ export function Button(props: ButtonProps) {
 
   if ("href" in props && props.href) {
     if ("external" in props && props.external) {
-      const { href, external: _external, ...linkRest } =
-        rest as ButtonAsExternalLink;
+      const { href, external, ...linkRest } = rest as ButtonAsExternalLink;
       return (
         <a
           href={href}
           className={classes(variant, size, className)}
-          target="_blank"
-          rel="noopener noreferrer"
+          target={external ? "_blank" : undefined}
+          rel={external ? "noopener noreferrer" : undefined}
           {...linkRest}
         >
           {children}

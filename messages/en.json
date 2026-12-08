@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Andres Araque - Portfolio Website",
-    "description": "JavaScript Developer specializing in web applications, cloud computing, and software architecture. View my projects and experience.",
+    "description": "Full Stack Developer specializing in web applications, cloud computing, and software architecture. View my projects and experience.",
     "projectTitle": "{title} | Andres Araque"
   },
   "nav": {
@@ -21,7 +21,7 @@
   },
   "hero": {
     "greeting": "Hi, I'm Andres Araque",
-    "title": "JavaScript Developer",
+    "title": "Full Stack Developer",
     "description": "Building the future, one line of code at a time.",
     "message1": "Innovating with purpose, developing with passion.",
     "message2": "Turning visions into reality through clean code.",
@@ -37,11 +37,13 @@
     "description": "I'm drawn to seeing an idea reach the person who will use it. That's why I go through the whole cycle, from plan to maintenance. AI is how I move through each step.",
     "workflow": {
       "title": "My Development Workflow",
-      "featureBug": "Feature / Bug",
-      "developEnvironment": "Develop Environment",
-      "testingEnvironment": "Testing Environment",
-      "production": "Production (Go Live)",
-      "ciCd": "CI/CD"
+      "plan": "Plan",
+      "design": "Design",
+      "build": "Build",
+      "test": "Test",
+      "deploy": "Deploy",
+      "maintain": "Maintain",
+      "center": "AI-assisted"
     }
   },
   "skills": {

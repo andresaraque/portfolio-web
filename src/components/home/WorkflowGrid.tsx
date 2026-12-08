@@ -1,40 +1,52 @@
-import { Braces, Bug, CloudUpload, FileCheck, UserCheck } from "lucide-react";
+import {
+  Braces,
+  ClipboardList,
+  FileCheck,
+  PenTool,
+  Rocket,
+  Wrench,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 type WorkflowStep = {
-  key: "featureBug" | "developEnvironment" | "production" | "testingEnvironment";
+  key: "plan" | "design" | "build" | "test" | "deploy" | "maintain";
   number: string;
-  icons: ReactNode;
+  icon: ReactNode;
 };
 
 const iconClass = "workflow-card-icon";
 
 const steps: WorkflowStep[] = [
   {
-    key: "featureBug",
+    key: "plan",
     number: "1",
-    icons: (
-      <>
-        <Braces className={iconClass} aria-hidden />
-        <Bug className={iconClass} aria-hidden />
-      </>
-    ),
+    icon: <ClipboardList className={iconClass} aria-hidden />,
   },
   {
-    key: "developEnvironment",
+    key: "design",
     number: "2",
-    icons: <CloudUpload className={iconClass} aria-hidden />,
+    icon: <PenTool className={iconClass} aria-hidden />,
   },
   {
-    key: "production",
-    number: "4",
-    icons: <UserCheck className={iconClass} aria-hidden />,
-  },
-  {
-    key: "testingEnvironment",
+    key: "build",
     number: "3",
-    icons: <FileCheck className={iconClass} aria-hidden />,
+    icon: <Braces className={iconClass} aria-hidden />,
+  },
+  {
+    key: "test",
+    number: "4",
+    icon: <FileCheck className={iconClass} aria-hidden />,
+  },
+  {
+    key: "deploy",
+    number: "5",
+    icon: <Rocket className={iconClass} aria-hidden />,
+  },
+  {
+    key: "maintain",
+    number: "6",
+    icon: <Wrench className={iconClass} aria-hidden />,
   },
 ];
 
@@ -46,11 +58,13 @@ export function WorkflowGrid() {
       {steps.map((step) => (
         <article key={step.key} className="workflow-card">
           <span className="workflow-number">{step.number}</span>
-          <div className="workflow-card-icons">{step.icons}</div>
-          <p>{t(`workflow.${step.key}`)}</p>
+          <div className="workflow-card-inner">
+            <div className="workflow-card-icons">{step.icon}</div>
+            <p>{t(`workflow.${step.key}`)}</p>
+          </div>
         </article>
       ))}
-      <p className="workflow-center">{t("workflow.ciCd")}</p>
+      <p className="workflow-center">{t("workflow.center")}</p>
     </div>
   );
 }

@@ -20,7 +20,7 @@ export function About() {
           />
 
           <div>
-            <h3 className="mb-8 text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted lg:text-left">
+            <h3 className="mb-8 text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted">
               {t("workflow.title")}
             </h3>
             <WorkflowGrid />

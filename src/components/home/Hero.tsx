@@ -64,7 +64,7 @@ export function Hero() {
 
         <div className="relative mx-auto w-full max-w-md animate-fade-up lg:max-w-none">
           <div className="absolute -inset-4 rounded-[2rem] bg-accent-soft blur-2xl" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-border bg-bg-elevated shadow-xl">
+          <div className="portrait-backdrop relative overflow-hidden rounded-[2rem] shadow-xl dark:border dark:border-border">
             <Image
               src={siteConfig.portrait}
               alt={t("imageAlt")}

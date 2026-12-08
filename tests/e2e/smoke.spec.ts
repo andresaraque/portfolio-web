@@ -3,12 +3,12 @@ import { expect, test } from "@playwright/test";
 test("renders English and Spanish home pages", async ({ page }) => {
   await page.goto("/en");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "JavaScript Developer",
+    "Full Stack Developer",
   );
 
   await page.goto("/es");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Desarrollador JavaScript",
+    "Desarrollador Full Stack",
   );
 });
 

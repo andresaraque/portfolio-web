@@ -17,12 +17,14 @@ export function MobileNav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [navPathname, setNavPathname] = useState(pathname);
   const panelId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
+  if (pathname !== navPathname) {
+    setNavPathname(pathname);
     setOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!open) {
