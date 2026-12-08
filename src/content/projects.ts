@@ -27,6 +27,41 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "emma",
+    slug: "emma",
+    legacyPath: "pj4.html",
+    categories: ["backend"],
+    image: "/port4.jpg",
+    companyKey: "emma",
+    links: [
+      {
+        type: "telegram",
+        href: "https://t.me/lingomate_emma_dev_bot?start=webpage",
+        labelKey: "tryBot",
+      },
+      {
+        type: "site",
+        href: "https://www.lingomateapp.com/",
+        labelKey: "visitSite",
+      },
+    ],
+    tech: ["TypeScript", "Node.js", "Telegram Bot API", "AWS CDK"],
+    awsServices: [
+      "Amazon Bedrock (Nova)",
+      "Step Functions",
+      "Lambda",
+      "DynamoDB",
+      "API Gateway",
+      "Transcribe",
+      "Polly",
+      "EventBridge",
+      "Secrets Manager",
+      "S3",
+    ],
+    featureCount: 6,
+    descriptionKeys: ["description"],
+  },
+  {
     id: "loan",
     slug: "loan",
     legacyPath: "pj1.html",
@@ -109,41 +144,6 @@ export const projects: Project[] = [
     ],
     featureCount: 0,
     descriptionKeys: ["description1", "description2", "description3"],
-  },
-  {
-    id: "emma",
-    slug: "emma",
-    legacyPath: "pj4.html",
-    categories: ["backend"],
-    image: "/port4.jpg",
-    companyKey: "emma",
-    links: [
-      {
-        type: "telegram",
-        href: "https://t.me/lingomate_emma_dev_bot?start=webpage",
-        labelKey: "tryBot",
-      },
-      {
-        type: "site",
-        href: "https://www.lingomateapp.com/",
-        labelKey: "visitSite",
-      },
-    ],
-    tech: ["TypeScript", "Node.js", "Telegram Bot API", "AWS CDK"],
-    awsServices: [
-      "Amazon Bedrock (Nova)",
-      "Step Functions",
-      "Lambda",
-      "DynamoDB",
-      "API Gateway",
-      "Transcribe",
-      "Polly",
-      "EventBridge",
-      "Secrets Manager",
-      "S3",
-    ],
-    featureCount: 6,
-    descriptionKeys: ["description"],
   },
 ];
 
