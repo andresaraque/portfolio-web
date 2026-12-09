@@ -28,17 +28,24 @@ test("theme toggle applies dark class", async ({ page }) => {
 test("mobile nav opens and closes", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/en");
+  await page.evaluate(() => window.scrollTo(0, 200));
 
   await page.getByRole("button", { name: "Open menu" }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
 
-  await page.locator('[role="dialog"]').evaluate((dialog) => {
-    const overlay = dialog.parentElement;
-    if (!(overlay instanceof HTMLElement)) {
-      throw new Error("Expected mobile menu overlay");
-    }
-    overlay.click();
-  });
+  const dialogBox = await dialog.boundingBox();
+  if (!dialogBox) {
+    throw new Error("Expected mobile menu dialog bounds");
+  }
+
+  await page.mouse.click(dialogBox.x + dialogBox.width / 2, dialogBox.y + 24);
+  await expect(dialog).toBeVisible();
+
+  await page.mouse.click(
+    dialogBox.x + dialogBox.width / 2,
+    dialogBox.y + dialogBox.height + 24,
+  );
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
   await page.getByRole("button", { name: "Open menu" }).click();
