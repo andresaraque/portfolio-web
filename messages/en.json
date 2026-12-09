@@ -119,7 +119,7 @@
       },
       "emma": {
         "title": "Emma — AI English Tutor",
-        "description": "I built Emma, an AI-powered English tutor on Telegram that teaches through text and voice using AWS Bedrock, Step Functions, and more."
+        "description": "Full-stack AI tutor on Telegram: an agentic Claude Haiku 4.5 backend on AWS, voice conversations, and a React Mini App with spaced-repetition flashcards."
       }
     }
   },
@@ -136,7 +136,11 @@
       "visit": "Visit Website",
       "technologies": "Technologies",
       "awsServices": "AWS Services",
-      "backToPortfolio": "Back to portfolio"
+      "backToPortfolio": "Back to portfolio",
+      "gallery": "Product screens",
+      "previousSlide": "Previous slide",
+      "nextSlide": "Next slide",
+      "slideStatus": "{current} of {total}"
     },
     "loan": {
       "companyTitle": "Bank of Occidente",
@@ -165,18 +169,72 @@
     "emma": {
       "companyTitle": "LingoMate",
       "title": "Emma — AI English Tutor",
-      "description": "I designed and built Emma, an AI-powered English tutor that lives inside Telegram. Users can practice English through text or voice messages and receive instant, personalized feedback powered by large language models.",
+      "hook": "Emma — an AI English tutor that lives in your Telegram",
+      "summary": "I designed, shipped and operate Emma end to end: a voice-first AI tutor that holds real conversations, corrects your grammar as you go, and turns the words you struggle with into flashcards with AI-generated images. One engineer, frontend to cloud.",
+      "proof": [
+        { "value": "Live", "label": "in production" },
+        { "value": "44", "label": "merged pull requests" },
+        { "value": "~126", "label": "automated tests" },
+        { "value": "Under 5s", "label": "for most replies" }
+      ],
+      "challengeTitle": "The challenge",
+      "challenge": "Language learners need speaking practice, but tutors are expensive and apps feel like homework. I wanted a tutor that meets people where they already are, in their chat app, and feels like talking to a friend who happens to correct you.",
+      "builtTitle": "What I built",
+      "built": "A Telegram bot backed by an agentic Claude Haiku 4.5 on Amazon Bedrock, plus a React Mini App inside Telegram for profile, vocabulary and spaced-repetition review, all running on a serverless, event-driven AWS stack defined in CDK.",
+      "highlightsTitle": "Engineering highlights",
       "features": [
-        "Text & voice interaction: users can chat in writing or send audio messages; voice input is transcribed by AWS Transcribe (Whisper-compatible), processed, and responded to in natural speech via Amazon Polly (TTS models).",
-        "Serverless event-driven architecture orchestrated with AWS Step Functions and Lambda, ensuring each conversation turn is processed reliably and cost-efficiently at any scale.",
-        "Conversation memory persisted in Amazon DynamoDB, allowing Emma to maintain context across sessions and deliver a coherent tutoring experience.",
-        "Model inference powered by Amazon Bedrock (Amazon Nova), enabling advanced language understanding and generation without managing model infrastructure.",
-        "Secrets and API keys managed through AWS Secrets Manager; event routing handled by Amazon EventBridge for decoupled, extensible flows.",
-        "Infrastructure defined entirely as code with AWS CDK (TypeScript), enabling reproducible, version-controlled deployments from day one."
+        {
+          "title": "An agent, not a chatbot",
+          "body": "Claude Haiku 4.5 runs a tool-use loop. Emma can search the web, find images, pronounce a word, save vocabulary and grade a quiz on her own, after a grammar check you can expand."
+        },
+        {
+          "title": "Voice-first by design",
+          "body": "Whisper transcribes voice notes and natural text-to-speech replies with a voice note. Learners pick the playback speed and can tap Show text when they need the words."
+        },
+        {
+          "title": "A real product frontend",
+          "body": "A React 19, Vite and Tailwind CSS Mini App: swipeable flashcards, AI-generated images, on-demand audio and a tap-to-define dictionary."
+        },
+        {
+          "title": "Learning that sticks",
+          "body": "SM-2 spaced repetition, plus a daily quiz Emma asks inside the chat, so review never feels like opening another homework app."
+        },
+        {
+          "title": "Fast and resilient",
+          "body": "Step Functions runs each turn beside a live typing heartbeat. DynamoDB Streams, SQS and idempotent writes keep retries from duplicating messages or stats."
+        },
+        {
+          "title": "Secure, private, cost-aware",
+          "body": "Every Mini App request is HMAC-validated against Telegram. Secrets stay in Secrets Manager, one tap deletes a user's data, and audio and images are cached in S3 so AI cost stays low."
+        }
+      ],
+      "gallery": [
+        {
+          "alt": "Flashcard for the word whisper, with an AI-generated photo of someone whispering",
+          "caption": "New words arrive as flashcards, with an image when it helps"
+        },
+        {
+          "alt": "The back of the whisper flashcard, with audio buttons and a dictionary popup for whispered",
+          "caption": "Flip the card, hear the example, and tap any word for a definition"
+        },
+        {
+          "alt": "Saved vocabulary list with 456 entries and a button to review 422 due cards",
+          "caption": "Everything Emma saves, sorted by how well you know it"
+        },
+        {
+          "alt": "Profile screen showing level, messages sent, words said and vocabulary progress",
+          "caption": "A profile that shows the practice adding up"
+        },
+        {
+          "alt": "Settings screen for level, native language, voice speed and cards per review",
+          "caption": "Level, voice speed and how many cards per session"
+        }
       ],
       "tryBot": "Try Emma on Telegram",
       "visitSite": "Visit Official Site",
-      "architectureTitle": "Architecture Overview"
+      "architectureTitle": "Architecture overview",
+      "ctaTitle": "See it for yourself",
+      "ctaBody": "Emma is live. Open Telegram and have a 30-second conversation. It is the fastest way to see how I build products, and the same end-to-end ownership I would bring to your team."
     }
   },
   "notFound": {

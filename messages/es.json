@@ -119,7 +119,7 @@
       },
       "emma": {
         "title": "Emma — Tutora de Inglés con IA",
-        "description": "Creé a Emma, una tutora de inglés con inteligencia artificial en Telegram que enseña a través de texto y voz usando AWS Bedrock, Step Functions y más."
+        "description": "Tutora de inglés full-stack en Telegram: un backend agéntico con Claude Haiku 4.5 en AWS, conversaciones por voz y una Mini App en React con flashcards de repetición espaciada."
       }
     }
   },
@@ -136,7 +136,11 @@
       "visit": "Visitar Sitio Web",
       "technologies": "Tecnologías",
       "awsServices": "Servicios de AWS",
-      "backToPortfolio": "Volver al portafolio"
+      "backToPortfolio": "Volver al portafolio",
+      "gallery": "Pantallas del producto",
+      "previousSlide": "Diapositiva anterior",
+      "nextSlide": "Siguiente diapositiva",
+      "slideStatus": "{current} de {total}"
     },
     "loan": {
       "companyTitle": "Banco de Occidente",
@@ -165,18 +169,72 @@
     "emma": {
       "companyTitle": "LingoMate",
       "title": "Emma — Tutora de Inglés con IA",
-      "description": "Diseñé y construí a Emma, una tutora de inglés con inteligencia artificial que vive dentro de Telegram. Los usuarios practican inglés mediante texto o mensajes de voz y reciben retroalimentación inmediata y personalizada impulsada por grandes modelos de lenguaje.",
+      "hook": "Emma — una tutora de inglés con IA que vive en tu Telegram",
+      "summary": "Diseñé, publiqué y opero a Emma de punta a punta: una tutora que conversa por voz, corrige tu gramática en el momento y convierte las palabras que te cuestan en flashcards con imágenes generadas por IA. Un solo ingeniero, del frontend a la nube.",
+      "proof": [
+        { "value": "En vivo", "label": "en producción" },
+        { "value": "44", "label": "pull requests integrados" },
+        { "value": "~126", "label": "pruebas automáticas" },
+        { "value": "Menos de 5 s", "label": "en la mayoría de respuestas" }
+      ],
+      "challengeTitle": "El reto",
+      "challenge": "Quien aprende un idioma necesita practicar hablando, pero un tutor es caro y las apps se sienten como tarea. Quería una tutora que te encuentre donde ya estás, en tu chat, y se sienta como hablar con una amiga que de paso te corrige.",
+      "builtTitle": "Lo que construí",
+      "built": "Un bot de Telegram impulsado por un agente con Claude Haiku 4.5 en Amazon Bedrock, más una Mini App en React dentro de Telegram para el perfil, el vocabulario y el repaso con repetición espaciada. Todo corre sobre una arquitectura serverless y orientada a eventos en AWS, definida con CDK.",
+      "highlightsTitle": "Decisiones de ingeniería",
       "features": [
-        "Interacción por texto y voz: los usuarios pueden chatear por escrito o enviar audios; la voz se transcribe con AWS Transcribe (compatible con Whisper), se procesa y se responde con voz natural a través de Amazon Polly (modelos TTS).",
-        "Arquitectura serverless orientada a eventos, orquestada con AWS Step Functions y Lambda, garantizando que cada turno de conversación se procese de forma confiable y eficiente en costos a cualquier escala.",
-        "Memoria de conversación persistida en Amazon DynamoDB, lo que permite a Emma mantener contexto entre sesiones y ofrecer una experiencia de tutoría coherente.",
-        "Inferencia de modelos a través de Amazon Bedrock (Amazon Nova), habilitando comprensión y generación avanzada del lenguaje sin gestionar infraestructura de modelos.",
-        "Secretos y claves de API gestionados con AWS Secrets Manager; el enrutamiento de eventos se maneja con Amazon EventBridge para flujos desacoplados y extensibles.",
-        "Infraestructura definida completamente como código con AWS CDK (TypeScript), habilitando despliegues reproducibles y versionados desde el primer día."
+        {
+          "title": "Un agente, no un chatbot",
+          "body": "Claude Haiku 4.5 corre un bucle de herramientas. Emma puede buscar en la web, encontrar imágenes, pronunciar una palabra, guardar vocabulario y calificar un quiz por su cuenta, después de una corrección gramatical que puedes ampliar."
+        },
+        {
+          "title": "La voz primero",
+          "body": "Whisper transcribe las notas de voz y la respuesta vuelve como una nota de voz natural. Quien practica elige la velocidad y puede tocar Mostrar texto cuando necesita las palabras."
+        },
+        {
+          "title": "Un frontend de producto de verdad",
+          "body": "Una Mini App con React 19, Vite y Tailwind CSS: flashcards con swipe, imágenes generadas por IA, audio bajo demanda y un diccionario al tocar cualquier palabra."
+        },
+        {
+          "title": "Aprendizaje que se queda",
+          "body": "Repetición espaciada con SM-2, más un quiz diario que Emma hace dentro del chat, para que repasar no sea abrir otra app de tareas."
+        },
+        {
+          "title": "Rápido y resiliente",
+          "body": "Step Functions procesa cada turno junto a un indicador de que está escribiendo. DynamoDB Streams, SQS y escrituras idempotentes evitan que un reintento duplique mensajes o estadísticas."
+        },
+        {
+          "title": "Seguro, privado y consciente del costo",
+          "body": "Cada request de la Mini App se valida con HMAC contra Telegram. Los secretos viven en Secrets Manager, un toque borra los datos de un usuario, y el audio y las imágenes se cachean en S3 para mantener bajo el costo de la IA."
+        }
+      ],
+      "gallery": [
+        {
+          "alt": "Flashcard de la palabra whisper, con una foto generada por IA de alguien susurrando",
+          "caption": "Las palabras nuevas llegan como flashcards, con imagen cuando ayuda"
+        },
+        {
+          "alt": "El reverso de la flashcard whisper, con botones de audio y un diccionario de whispered",
+          "caption": "Voltea la tarjeta, escucha el ejemplo y toca cualquier palabra para definirla"
+        },
+        {
+          "alt": "Lista de vocabulario guardado con 456 entradas y un botón para repasar 422 tarjetas",
+          "caption": "Todo lo que Emma guarda, ordenado por qué tan bien lo sabes"
+        },
+        {
+          "alt": "Pantalla de perfil con nivel, mensajes enviados, palabras dichas y progreso de vocabulario",
+          "caption": "Un perfil que muestra cómo se acumula la práctica"
+        },
+        {
+          "alt": "Pantalla de ajustes de nivel, idioma nativo, velocidad de voz y tarjetas por repaso",
+          "caption": "Nivel, velocidad de voz y cuántas tarjetas por sesión"
+        }
       ],
       "tryBot": "Probar a Emma en Telegram",
-      "visitSite": "Visitar Sitio Oficial",
-      "architectureTitle": "Visión General de la Arquitectura"
+      "visitSite": "Visitar sitio oficial",
+      "architectureTitle": "Visión general de la arquitectura",
+      "ctaTitle": "Pruébala tú mismo",
+      "ctaBody": "Emma está en producción. Abre Telegram y conversa 30 segundos: es la forma más rápida de ver cómo construyo productos, y la misma responsabilidad de punta a punta que llevaría a tu equipo."
     }
   },
   "notFound": {

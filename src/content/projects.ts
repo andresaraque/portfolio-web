@@ -9,6 +9,13 @@ export type ProjectLink = {
   tooltipKey?: string;
 };
 
+export type ProjectGalleryItem = {
+  src: string;
+  altKey: string;
+  width: number;
+  height: number;
+};
+
 export type Project = {
   id: ProjectSlug;
   slug: ProjectSlug;
@@ -20,6 +27,9 @@ export type Project = {
   tech: string[];
   awsServices: string[];
   architectureImage?: string;
+  gallery?: ProjectGalleryItem[];
+  /** Renders the narrative case-study layout instead of the default detail page. */
+  caseStudy?: boolean;
   /** Number of responsibility/feature bullets under project.{slug}.* */
   featureCount: number;
   descriptionKeys: string[];
@@ -30,7 +40,7 @@ export const projects: Project[] = [
     id: "emma",
     slug: "emma",
     legacyPath: "pj4.html",
-    categories: ["backend"],
+    categories: ["frontend", "backend"],
     image: "/port4.jpg",
     companyKey: "emma",
     links: [
@@ -45,21 +55,67 @@ export const projects: Project[] = [
         labelKey: "visitSite",
       },
     ],
-    tech: ["TypeScript", "Node.js", "Telegram Bot API", "AWS CDK"],
+    tech: [
+      "TypeScript",
+      "Node.js 22",
+      "React 19",
+      "Vite",
+      "Tailwind CSS",
+      "React Router",
+      "Telegram Bot API",
+      "Telegram Mini Apps",
+      "AWS CDK",
+      "OpenAI (Whisper, TTS, images)",
+      "Vitest",
+    ],
     awsServices: [
-      "Amazon Bedrock (Nova)",
+      "Amazon Bedrock (Claude Haiku 4.5, Nova Pro)",
       "Step Functions",
       "Lambda",
       "DynamoDB",
       "API Gateway",
-      "Transcribe",
-      "Polly",
+      "SQS",
       "EventBridge",
-      "Secrets Manager",
       "S3",
+      "CloudFront",
+      "Secrets Manager",
     ],
+    gallery: [
+      {
+        src: "/images/emma/review-front.webp",
+        altKey: "0",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/images/emma/review-back.webp",
+        altKey: "1",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/images/emma/saved.webp",
+        altKey: "2",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/images/emma/profile.webp",
+        altKey: "3",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/images/emma/settings.webp",
+        altKey: "4",
+        width: 780,
+        height: 1688,
+      },
+    ],
+    architectureImage: "/images/emma/architecture.webp",
+    caseStudy: true,
     featureCount: 6,
-    descriptionKeys: ["description"],
+    descriptionKeys: ["summary"],
   },
   {
     id: "loan",

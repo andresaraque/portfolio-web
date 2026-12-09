@@ -49,6 +49,25 @@ describe("project content", () => {
         for (const key of project.descriptionKeys) {
           expect(detail[key]).toBeTruthy();
         }
+
+        if (project.caseStudy) {
+          const features = detail.features as { title: string; body: string }[];
+          expect(features).toHaveLength(project.featureCount);
+          for (const feature of features) {
+            expect(feature.title).toBeTruthy();
+            expect(feature.body).toBeTruthy();
+          }
+        }
+
+        if (project.gallery) {
+          const slides = detail.gallery as { alt: string; caption: string }[];
+          expect(slides).toHaveLength(project.gallery.length);
+          for (const [index, slide] of slides.entries()) {
+            expect(project.gallery[index]?.altKey).toBe(String(index));
+            expect(slide.alt).toBeTruthy();
+            expect(slide.caption).toBeTruthy();
+          }
+        }
       }
     }
   });

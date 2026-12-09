@@ -57,5 +57,9 @@ test("mobile nav opens and closes", async ({ page }) => {
 test("project detail page loads", async ({ page }) => {
   await page.goto("/en/projects/emma");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Emma");
-  await expect(page.getByRole("link", { name: /Try Emma/i })).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Try Emma/i }).first(),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Next slide" }).click();
+  await expect(page.getByText("2 of 5")).toBeVisible();
 });
