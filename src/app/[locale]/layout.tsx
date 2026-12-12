@@ -90,6 +90,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${jaro.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-bg text-fg">
