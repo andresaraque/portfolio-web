@@ -3,35 +3,14 @@
 import Image from "next/image";
 import { Mail, MessageCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
 import { siteConfig } from "@/content/site";
+import { TypewriterText } from "@/components/home/TypewriterText";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
 export function Hero() {
   const t = useTranslations("hero");
   const messages = [t("description"), t("message1"), t("message2")];
-  const [index, setIndex] = useState(0);
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (reduceMotion) {
-      return;
-    }
-
-    const interval = window.setInterval(() => {
-      setVisible(false);
-      window.setTimeout(() => {
-        setIndex((current) => (current + 1) % messages.length);
-        setVisible(true);
-      }, 250);
-    }, 3200);
-
-    return () => window.clearInterval(interval);
-  }, [messages.length]);
 
   return (
     <section className="pb-[var(--section-space)] pt-10 sm:pt-16">
@@ -43,13 +22,11 @@ export function Hero() {
           <h1 className="bg-gradient-to-r from-fg to-accent bg-clip-text font-display text-4xl font-semibold tracking-tight text-transparent sm:text-5xl lg:text-6xl">
             {t("title")}
           </h1>
-          <p
-            className={`mt-5 min-h-[3.5rem] max-w-xl text-lg leading-relaxed text-muted transition-opacity duration-300 ${
-              visible ? "opacity-100" : "opacity-0"
-            }`}
-          >
-            {messages[index]}
-          </p>
+          <TypewriterText
+            key={messages.join("\u0001")}
+            messages={messages}
+            className="mt-5 min-h-[3.5rem] max-w-xl text-lg leading-relaxed text-muted"
+          />
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href={siteConfig.whatsappUrl} external variant="primary">
               <MessageCircle className="h-4 w-4" aria-hidden />

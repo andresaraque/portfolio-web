@@ -90,6 +90,23 @@ body {
 .animate-fade-up {
   animation: fade-up 0.7s ease both;
 }
+
+@keyframes typewriter-cursor-blink {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.typewriter-cursor {
+  margin-left: 1px;
+  animation: typewriter-cursor-blink 1s infinite;
+}
 .portrait-backdrop {
   background-image: linear-gradient(150deg, var(--bg), var(--accent-soft));
 }
