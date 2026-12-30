@@ -107,15 +107,15 @@
     "projects": {
       "loan": {
         "title": "Aplicación Web de Préstamos Personales Libre Inversión",
-        "description": "Contribuí al desarrollo de esta innovadora aplicación web, que permite a los usuarios solicitar un préstamo personal de libre Inversión."
+        "description": "Flujo autogestionado de libre inversión para Banco de Occidente: una interfaz responsiva sobre el sistema de diseño del banco, más las APIs e integraciones detrás de la solicitud."
       },
       "otp": {
         "title": "Servicio de Generación y Validación OTP",
-        "description": "Desarrollé un servicio robusto de generación y validación de contraseñas de un solo uso (OTP) para autenticación segura de clientes en Banco de Occidente."
+        "description": "Generación y validación OTP reutilizada en aplicaciones de Banco de Occidente mediante microfrontends y un servicio orientado a eventos en AWS."
       },
       "rates": {
         "title": "Mecanismo de Carga y Adquisición de Tasas",
-        "description": "Desarrollé un sistema para el Banco de Occidente que permite a departamentos específicos cargar archivos Excel con tasas de interés, perfiles de clientes y tipos de productos."
+        "description": "Carga de tasas en Excel validada con Python, almacenada por lotes en DynamoDB y consultada por otros productos mediante una API con notificaciones SNS."
       },
       "emma": {
         "title": "Emma — Tutora de Inglés con IA",
@@ -145,26 +145,124 @@
     "loan": {
       "companyTitle": "Banco de Occidente",
       "title": "Aplicación Web de Préstamos Personales Libre Inversión",
-      "description": "Contribuí al desarrollo de esta innovadora aplicación web, que permite a los usuarios solicitar un préstamo personal de libre inversión.",
+      "hook": "Una solicitud autogestionada de libre inversión para Banco de Occidente",
+      "summary": "Contribuí a la aplicación web que permite a los clientes solicitar un préstamo personal en línea. El trabajo cubrió una interfaz responsiva sobre el sistema de diseño del banco, más las APIs, la lógica de negocio y las integraciones con terceros detrás del flujo.",
+      "proof": [
+        { "value": "Responsiva", "label": "interfaz para el cliente" },
+        { "value": "Sistema de diseño", "label": "lenguaje visual del banco" },
+        { "value": "APIs", "label": "lógica de negocio e integraciones" },
+        { "value": "En vivo", "label": "flujo público de solicitud" }
+      ],
+      "challengeTitle": "El reto",
+      "challenge": "Los clientes necesitaban solicitar un préstamo personal sin empezar en una oficina. La experiencia tenía que verse clara en celular y escritorio, seguir el sistema de diseño del banco y conectarse con los servicios que evalúan y continúan la solicitud.",
+      "builtTitle": "Lo que construí",
+      "built": "Contribuí al frontend y a los servicios de apoyo: una interfaz en React y TypeScript, APIs y lógica de negocio en Node.js, integraciones con terceros, y entrega en AWS con S3, Lambda@Edge y Terraform.",
+      "highlightsTitle": "Decisiones de ingeniería",
       "features": [
-        "Creación de una interfaz responsiva y amigable para el usuario, alineada al diseño del banco.",
-        "Desarrollo de APIs seguras y eficientes, implementación de lógica de negocio e integración con servicios de terceros."
-      ]
+        {
+          "title": "Un flujo responsivo",
+          "body": "La interfaz se construyó para distintos tamaños de pantalla, de modo que el cliente pueda revisar el monto aprobado, el plazo, la tasa y la cuota mensual antes de aceptar el crédito."
+        },
+        {
+          "title": "El sistema de diseño del banco",
+          "body": "Las pantallas siguen el lenguaje visual de Banco de Occidente, para que el flujo de crédito se sienta como el resto de los productos digitales del banco."
+        },
+        {
+          "title": "APIs y servicios de terceros",
+          "body": "APIs seguras llevan la lógica de negocio y conectan la solicitud con los servicios externos de los que depende el flujo."
+        },
+        {
+          "title": "Entrega en la nube",
+          "body": "La aplicación se sirve desde Amazon S3 con Lambda@Edge, y la infraestructura está definida con Terraform."
+        }
+      ],
+      "ctaTitle": "Ver la aplicación",
+      "ctaBody": "El flujo de crédito está en producción. Abre la aplicación de Banco de Occidente para ver la experiencia con la que los clientes solicitan un préstamo personal."
     },
     "otp": {
       "companyTitle": "Banco de Occidente",
       "title": "Servicio de Generación y Validación OTP",
-      "description": "Desarrollé un servicio robusto de generación y validación de contraseñas de un solo uso (OTP) para autenticación segura de clientes en Banco de Occidente.",
-      "integration": "Este servicio fue diseñado para integrarse en varias aplicaciones del Banco de Occidente mediante microfrontends.",
+      "hook": "Contraseñas de un solo uso que otras apps del banco pueden reutilizar",
+      "summary": "Desarrollé un servicio de generación y validación OTP para autenticar clientes de Banco de Occidente. Se diseñó para integrarse en varias aplicaciones del banco mediante microfrontends, de modo que cada producto no reconstruya el mismo control de identidad.",
+      "proof": [
+        { "value": "Microfrontends", "label": "compartido entre apps del banco" },
+        { "value": "3 min", "label": "ventana de validez del código" },
+        { "value": "Eventos", "label": "flujo de procesamiento en AWS" },
+        { "value": "8 dígitos", "label": "verificación de identidad" }
+      ],
+      "challengeTitle": "El reto",
+      "challenge": "Varias aplicaciones de Banco de Occidente necesitaban el mismo control seguro de identidad. El cliente recibe un código de un solo uso, lo ingresa antes de que venza la ventana de validez, y el producto solo continúa cuando el código queda validado.",
+      "builtTitle": "Lo que construí",
+      "built": "Un microfrontend en React para las pantallas OTP, respaldado por servicios en Node.js y TypeScript sobre AWS. Webpack Module Federation permite que otras aplicaciones del banco alojen el mismo paso de autenticación. El servicio usa API Gateway, Lambda, SQS, Step Functions, ElastiCache, Secrets Manager, EventBridge y CloudWatch.",
+      "highlightsTitle": "Decisiones de ingeniería",
+      "features": [
+        {
+          "title": "Pensado para reutilizarse",
+          "body": "El paso OTP es un microfrontend, así que distintas aplicaciones de Banco de Occidente pueden incrustar el mismo control de identidad en lugar de publicar una pantalla aislada."
+        },
+        {
+          "title": "Generar, enviar y validar",
+          "body": "El servicio crea el código de un solo uso, lo entrega al celular del cliente y valida los dígitos ingresados antes de continuar el flujo."
+        },
+        {
+          "title": "Una ventana corta de validez",
+          "body": "Las pantallas indican que el código dura 3 minutos, con opciones para reenviar el mensaje o solicitar una llamada si no llega."
+        },
+        {
+          "title": "Una base orientada a eventos en AWS",
+          "body": "La generación, la notificación, la validación y el manejo de errores pasan por API Gateway, Lambda, colas, Step Functions y EventBridge, en lugar de una sola petición síncrona."
+        }
+      ],
+      "gallery": [
+        {
+          "alt": "Pantalla OTP en celular que confirma el envío del código al teléfono terminado en 1234",
+          "caption": "Después de la primera pantalla, se pide el código enviado al celular"
+        },
+        {
+          "alt": "Pantalla OTP en celular con un código de ocho dígitos y el botón para verificar la identidad",
+          "caption": "El cliente ingresa el código de ocho dígitos antes de que venzan los 3 minutos"
+        }
+      ],
       "tooltip": "Debes pasar la primera pantalla para ver la autenticación OTP.",
-      "architecture": "Diagrama de Arquitectura"
+      "architectureTitle": "Diagrama de arquitectura",
+      "ctaTitle": "Ver dónde se usa",
+      "ctaBody": "La verificación OTP vive dentro del flujo de libre inversión de Banco de Occidente. Abre la aplicación y avanza después de la primera pantalla para llegar a la verificación de identidad."
     },
     "rates": {
       "companyTitle": "Banco de Occidente",
       "title": "Mecanismo de Carga y Adquisición de Tasas",
-      "description1": "Desarrollé un sistema para el Banco de Occidente que permite a departamentos específicos cargar archivos Excel con tasas de interés, perfiles de clientes y tipos de productos (por ejemplo, vivienda, consumo, vehículo). El sistema valida el archivo con Python, lo convierte a CSV y almacena las tasas en una base de datos AWS DynamoDB en operaciones por lotes, optimizando el proceso para cargas masivas.",
-      "description2": "Adicionalmente, el sistema provee una API para que otros productos o servicios consuman los datos almacenados de forma dinámica, recuperando los conjuntos de tasas según el tipo de producto.",
-      "description3": "Si el proceso finaliza correctamente, el sistema envía una notificación a través de temas de AWS SNS a los interesados. En caso de errores durante la validación o el procesamiento, se envían notificaciones de error por el mismo mecanismo."
+      "hook": "Carga las tasas una vez y sírvelas a otros productos",
+      "summary": "Desarrollé un sistema para Banco de Occidente que permite a departamentos específicos cargar archivos Excel con tasas de interés, perfiles de clientes y tipos de producto. El sistema valida cada archivo, almacena las tasas y deja que otros productos consulten el conjunto correcto mediante una API.",
+      "proof": [
+        { "value": "Excel", "label": "cargas validadas" },
+        { "value": "Lotes", "label": "escrituras en DynamoDB" },
+        { "value": "API", "label": "tasas por tipo de producto" },
+        { "value": "SNS", "label": "avisos de éxito y error" }
+      ],
+      "challengeTitle": "El reto",
+      "challenge": "Las tablas de tasas para créditos de vivienda, consumo y vehículo tenían que actualizarse desde archivos Excel sin editar la base de datos a mano. Otros productos también necesitaban una forma confiable de leer las tasas vigentes según el tipo de producto.",
+      "builtTitle": "Lo que construí",
+      "built": "Un pipeline que recibe cargas de Excel, valida el formato con Python, lo convierte a CSV y escribe las tasas en DynamoDB por lotes. Una API permite que otros productos consulten conjuntos de tasas según el tipo de producto. Temas SNS avisan a los interesados cuando una ejecución termina bien o falla. El stack usa TypeScript, Node.js, Swagger / OpenAPI, AWS y Terraform.",
+      "highlightsTitle": "Decisiones de ingeniería",
+      "features": [
+        {
+          "title": "Validar antes de guardar",
+          "body": "Python revisa primero el formato del Excel y solo convierte a CSV un archivo válido, para que una carga incorrecta no llegue a la tabla de tasas."
+        },
+        {
+          "title": "Escrituras por lotes para archivos grandes",
+          "body": "Las tasas, los perfiles de clientes y los tipos de producto se guardan en DynamoDB con operaciones por lotes, lo que hace prácticas las cargas masivas."
+        },
+        {
+          "title": "Una API para otros productos",
+          "body": "Otros servicios pueden pedir las tasas almacenadas de forma dinámica y recibir el conjunto que corresponde al tipo de producto."
+        },
+        {
+          "title": "Avisos de éxito y de error",
+          "body": "Cuando el procesamiento termina, SNS notifica a los interesados. Los errores de validación o de procesamiento salen por el mismo canal."
+        }
+      ],
+      "architectureTitle": "Visión general de la arquitectura"
     },
     "emma": {
       "companyTitle": "LingoMate",

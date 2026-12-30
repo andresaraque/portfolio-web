@@ -22,11 +22,15 @@ export type Project = {
   legacyPath: string;
   categories: ProjectCategory[];
   image: string;
+  imageWidth: number;
+  imageHeight: number;
   companyKey: string;
   links: ProjectLink[];
   tech: string[];
   awsServices: string[];
   architectureImage?: string;
+  architectureWidth?: number;
+  architectureHeight?: number;
   gallery?: ProjectGalleryItem[];
   /** Renders the narrative case-study layout instead of the default detail page. */
   caseStudy?: boolean;
@@ -42,6 +46,8 @@ export const projects: Project[] = [
     legacyPath: "pj4.html",
     categories: ["frontend", "backend"],
     image: "/port4.jpg",
+    imageWidth: 1024,
+    imageHeight: 1024,
     companyKey: "emma",
     links: [
       {
@@ -113,6 +119,8 @@ export const projects: Project[] = [
       },
     ],
     architectureImage: "/images/emma/architecture.webp",
+    architectureWidth: 2584,
+    architectureHeight: 1570,
     caseStudy: true,
     featureCount: 6,
     descriptionKeys: ["summary"],
@@ -123,6 +131,8 @@ export const projects: Project[] = [
     legacyPath: "pj1.html",
     categories: ["frontend"],
     image: "/port1.png",
+    imageWidth: 1920,
+    imageHeight: 1280,
     companyKey: "loan",
     links: [
       {
@@ -133,8 +143,9 @@ export const projects: Project[] = [
     ],
     tech: ["React", "TypeScript", "Node.js", "Webpack", "AWS", "Terraform"],
     awsServices: ["S3", "Lambda@Edge"],
-    featureCount: 2,
-    descriptionKeys: ["description"],
+    caseStudy: true,
+    featureCount: 4,
+    descriptionKeys: ["summary"],
   },
   {
     id: "otp",
@@ -142,6 +153,8 @@ export const projects: Project[] = [
     legacyPath: "pj2.html",
     categories: ["frontend", "backend"],
     image: "/port2.png",
+    imageWidth: 1920,
+    imageHeight: 1280,
     companyKey: "otp",
     links: [
       {
@@ -168,9 +181,26 @@ export const projects: Project[] = [
       "Secrets Manager",
       "EventBridge",
     ],
+    gallery: [
+      {
+        src: "/pj2-detail-1.png",
+        altKey: "0",
+        width: 876,
+        height: 1948,
+      },
+      {
+        src: "/pj2-detail-2.png",
+        altKey: "1",
+        width: 876,
+        height: 1948,
+      },
+    ],
     architectureImage: "/pj2-detail.png",
-    featureCount: 0,
-    descriptionKeys: ["description", "integration"],
+    architectureWidth: 3286,
+    architectureHeight: 1632,
+    caseStudy: true,
+    featureCount: 4,
+    descriptionKeys: ["summary"],
   },
   {
     id: "rates",
@@ -178,6 +208,8 @@ export const projects: Project[] = [
     legacyPath: "pj3.html",
     categories: ["backend"],
     image: "/port3.png",
+    imageWidth: 2812,
+    imageHeight: 1190,
     companyKey: "rates",
     links: [],
     tech: [
@@ -198,8 +230,12 @@ export const projects: Project[] = [
       "CloudWatch",
       "Step Functions",
     ],
-    featureCount: 0,
-    descriptionKeys: ["description1", "description2", "description3"],
+    architectureImage: "/port3.png",
+    architectureWidth: 2812,
+    architectureHeight: 1190,
+    caseStudy: true,
+    featureCount: 4,
+    descriptionKeys: ["summary"],
   },
 ];
 

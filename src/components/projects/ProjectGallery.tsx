@@ -136,11 +136,16 @@ export function ProjectGallery({ project }: ProjectGalleryProps) {
       >
         {items.map((item, index) => {
           const copy = slides[index];
+          const isLandscape = item.width > item.height;
           return (
             <li
               key={item.src}
               data-index={index}
-              className="w-[82%] shrink-0 snap-start lg:w-[40%]"
+              className={
+                isLandscape
+                  ? "w-[92%] shrink-0 snap-start lg:w-[72%]"
+                  : "w-[82%] shrink-0 snap-start lg:w-[40%]"
+              }
               aria-roledescription="slide"
               aria-label={t("common.slideStatus", {
                 current: index + 1,
@@ -153,13 +158,21 @@ export function ProjectGallery({ project }: ProjectGalleryProps) {
                   alt={copy?.alt ?? ""}
                   width={item.width}
                   height={item.height}
-                  sizes="(max-width: 1024px) 80vw, 320px"
+                  sizes={
+                    isLandscape
+                      ? "(max-width: 1024px) 90vw, 720px"
+                      : "(max-width: 1024px) 80vw, 320px"
+                  }
                   fetchPriority={index === 0 ? "high" : undefined}
                   className="h-auto max-h-[70vh] w-auto max-w-full rounded-[1.25rem]"
                 />
               </div>
               {copy?.caption ? (
-                <p className="mx-auto mt-3 max-w-xs text-center text-sm leading-relaxed text-muted">
+                <p
+                  className={`mx-auto mt-3 text-center text-sm leading-relaxed text-muted ${
+                    isLandscape ? "max-w-xl" : "max-w-xs"
+                  }`}
+                >
                   {copy.caption}
                 </p>
               ) : null}
