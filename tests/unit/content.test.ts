@@ -31,6 +31,13 @@ describe("project content", () => {
     }
   });
 
+  it("renders every project as a case study", () => {
+    for (const project of projects) {
+      expect(project.caseStudy).toBe(true);
+      expect(project.descriptionKeys).toEqual(["summary"]);
+    }
+  });
+
   it("has portfolio and project copy for every slug in both locales", () => {
     for (const locale of ["en", "es"] as const) {
       const messages = loadMessages(locale);
@@ -51,11 +58,35 @@ describe("project content", () => {
         }
 
         if (project.caseStudy) {
+          expect(detail.hook).toBeTruthy();
+          expect(detail.summary).toBeTruthy();
+          expect(detail.challengeTitle).toBeTruthy();
+          expect(detail.challenge).toBeTruthy();
+          expect(detail.builtTitle).toBeTruthy();
+          expect(detail.built).toBeTruthy();
+          expect(detail.highlightsTitle).toBeTruthy();
+
+          const proof = detail.proof as { value: string; label: string }[];
+          expect(proof.length).toBeGreaterThan(0);
+          for (const item of proof) {
+            expect(item.value).toBeTruthy();
+            expect(item.label).toBeTruthy();
+          }
+
           const features = detail.features as { title: string; body: string }[];
           expect(features).toHaveLength(project.featureCount);
           for (const feature of features) {
             expect(feature.title).toBeTruthy();
             expect(feature.body).toBeTruthy();
+          }
+
+          if (project.architectureImage) {
+            expect(detail.architectureTitle).toBeTruthy();
+          }
+
+          if (project.links.length > 0) {
+            expect(detail.ctaTitle).toBeTruthy();
+            expect(detail.ctaBody).toBeTruthy();
           }
         }
 

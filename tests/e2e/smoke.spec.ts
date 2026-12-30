@@ -63,3 +63,50 @@ test("project detail page loads", async ({ page }) => {
   await page.getByRole("button", { name: "Next slide" }).click();
   await expect(page.getByText("2 of 5")).toBeVisible();
 });
+
+test("loan case study page loads", async ({ page }) => {
+  await page.goto("/en/projects/loan");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "personal loan",
+  );
+  await expect(
+    page.getByRole("heading", { name: "The challenge" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Visit Website/i }).first(),
+  ).toBeVisible();
+});
+
+test("otp gallery and visit link load", async ({ page }) => {
+  await page.goto("/en/projects/otp");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "One-time passwords",
+  );
+  await expect(
+    page.getByText("You must pass the first screen to see the OTP authentication."),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Visit Website/i }).first(),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Next slide" }).click();
+  await expect(page.getByText("2 of 2")).toBeVisible();
+});
+
+test("rates case study page loads without a visit link", async ({ page }) => {
+  await page.goto("/en/projects/rates");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "interest rates",
+  );
+  await expect(
+    page.getByRole("heading", { name: "Architecture overview" }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /Visit Website/i })).toHaveCount(0);
+});
+
+test("spanish loan case study page loads", async ({ page }) => {
+  await page.goto("/es/projects/loan");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "libre inversión",
+  );
+  await expect(page.getByRole("heading", { name: "El reto" })).toBeVisible();
+});
